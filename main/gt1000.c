@@ -223,7 +223,7 @@ static void handle_message_task(void *pvParameter)
     }
 }
 
-QueueHandle_t gt1000_init() {
+void gt1000_init() {
     message_queue = xQueueCreate(8, sizeof(sysex_buffer_t *));
 
     if (!message_queue) {
@@ -238,7 +238,14 @@ QueueHandle_t gt1000_init() {
                 MESSAGE_HANDLER_TASK_PRIORITY,
                 &handler_task);
 
-    return message_queue;
+    return;
+}
+
+QueueHandle_t gt1000_get_msg_queue() {
+    if (message_queue) {
+        return message_queue;
+    }
+    return NULL;
 }
 
 void gt1000_set_device_id(uint8_t id) {

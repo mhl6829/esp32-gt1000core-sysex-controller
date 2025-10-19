@@ -27,7 +27,8 @@ typedef struct {
     bool in_use;
 } sysex_buffer_t;
 
-QueueHandle_t sysex_init();
+void sysex_init();
+QueueHandle_t sysex_get_parser_queue();
 void sysex_register_device_message_queue(QueueHandle_t queue);
 void sysex_start_parsing();
 void sysex_free_buffer(sysex_buffer_t *buffer);

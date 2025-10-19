@@ -87,9 +87,13 @@ static void button_event_callback(button_controller_event_t event) {
 void app_main(void)
 {
 
-    QueueHandle_t gt1000_msg_queue = gt1000_init();
-    QueueHandle_t parser_queue = sysex_init();
-    uart_driver_init();    
+    gt1000_init();
+    sysex_init();
+    uart_driver_init();
+    
+    QueueHandle_t gt1000_msg_queue = gt1000_get_msg_queue();
+    QueueHandle_t parser_queue = sysex_get_parser_queue();
+    
     uart_register_consumer(parser_queue);
     sysex_register_device_message_queue(gt1000_msg_queue);
     

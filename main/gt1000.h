@@ -14,7 +14,8 @@ typedef enum
 
 typedef void (*gt1000_callback_t)(gt1000_event_t);
 
-QueueHandle_t gt1000_init();
+void gt1000_init();
+QueueHandle_t gt1000_get_msg_queue();
 void gt1000_set_device_id(uint8_t id);
 gt1000_t *gt1000_get_device(void);
 gt1000_param_addr_t gt1000_update_state_from_sysex(uint8_t *message, int length);

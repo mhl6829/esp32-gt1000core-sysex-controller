@@ -186,7 +186,7 @@ static void sysex_parse_task(void *pvParameter)
     }
 }
 
-QueueHandle_t sysex_init()
+void sysex_init()
 {
     g_sync_request_mutex = xSemaphoreCreateMutex();
     if (!g_sync_request_mutex) {
@@ -207,10 +207,18 @@ QueueHandle_t sysex_init()
                 SYSEX_TASK_PRIORITY,
                 &parser_task);
 
-    return parser_queue;
+    return;
 
 cleanup:
     vSemaphoreDelete(g_sync_request_mutex);
+    return;
+}
+
+QueueHandle_t sysex_get_parser_queue()
+{
+    if (parser_queue) {
+        return parser_queue;
+    }
     return NULL;
 }
 
